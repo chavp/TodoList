@@ -61,10 +61,6 @@ TodoFlow is a comprehensive todo management system that combines modern web tech
 ![Tag Management](app-tags.png)
 *Flexible tagging system with custom colors, usage tracking, and streamlined management interface for todo labeling.*
 
-### 🔌 GraphQL API Explorer
-![GraphQL API](app-graphql.png)
-*Built-in GraphQL IDE (Banana Cake Pop) for exploring the API schema, testing queries and mutations, and viewing real-time data.*
-
 ## ✨ Key Features Demonstrated
 
 The screenshots above showcase the comprehensive feature set of TodoFlow:
