@@ -1,0 +1,261 @@
+﻿@page "/"
+@using TodoBlazorClient.Models
+@using TodoBlazorClient.Services
+@inject GraphQLService GraphQLService
+
+<PageTitle>Dashboard - Todo App</PageTitle>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">
+                <i class="fas fa-tachometer-alt me-2 text-primary"></i>
+                Dashboard
+            </h1>
+            <button class="btn btn-primary" @onclick="LoadData">
+                <i class="fas fa-sync-alt me-1"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+}
+else if (statistics != null)
+{
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card border-left-primary h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Todos</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@statistics.Total</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-list stats-icon text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card border-left-success h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Completed</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@statistics.Completed</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle stats-icon text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card border-left-warning h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@statistics.Pending</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock stats-icon text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card border-left-danger h-100">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">High Priority</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@statistics.HighPriority</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle stats-icon text-danger"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Todos -->
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tasks me-2"></i>
+                        Recent Todos
+                    </h5>
+                    <a href="/todos" class="btn btn-sm btn-outline-primary">
+                        View All
+                        <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="card-body">
+                    @if (recentTodos.Any())
+                    {
+                        @foreach (var todo in recentTodos.Take(5))
+                        {
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="checkbox" checked="@todo.IsCompleted" 
+                                               @onchange="@(async () => await ToggleTodoAsync(todo.Id))" />
+                                    </div>
+                                    <div>
+                                        <div class="@(todo.IsCompleted ? "text-muted text-decoration-line-through" : "")">
+                                            @todo.Title
+                                        </div>
+                                        @if (todo.Category != null)
+                                        {
+                                            <small class="category-tag" style="background-color: @todo.Category.Color">
+                                                @todo.Category.Name
+                                            </small>
+                                        }
+                                    </div>
+                                </div>
+                                <span class="badge priority-badge priority-@todo.Priority.ToString().ToLower()">
+                                    @todo.Priority
+                                </span>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>No todos found. <a href="/todos" class="text-decoration-none">Create your first todo</a>!</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Quick Stats
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (statistics.Total > 0)
+                    {
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-sm font-weight-bold">Completion Rate</span>
+                                <span class="text-sm text-muted">@Math.Round((double)statistics.Completed / statistics.Total * 100, 1)%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" 
+                                     style="width: @Math.Round((double)statistics.Completed / statistics.Total * 100, 1)%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-sm font-weight-bold">High Priority Tasks</span>
+                                <span class="text-sm text-muted">@Math.Round((double)statistics.HighPriority / statistics.Total * 100, 1)%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-danger" 
+                                     style="width: @Math.Round((double)statistics.HighPriority / statistics.Total * 100, 1)%"></div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fas fa-chart-bar fa-2x mb-2"></i>
+                            <p class="mb-0">No data to display</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = string.Empty"></button>
+    </div>
+}
+
+@code {
+    private TodoStatistics? statistics;
+    private List<Todo> recentTodos = new();
+    private bool isLoading = true;
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = string.Empty;
+            StateHasChanged();
+
+            // Load statistics and recent todos in parallel
+            var statisticsTask = GraphQLService.GetTodoStatisticsAsync();
+            var todosTask = GraphQLService.GetTodosAsync(10);
+
+            await Task.WhenAll(statisticsTask, todosTask);
+
+            statistics = await statisticsTask;
+            recentTodos = await todosTask;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to load data: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleTodoAsync(int todoId)
+    {
+        try
+        {
+            await GraphQLService.ToggleTodoCompletionAsync(todoId);
+            await LoadData(); // Refresh data
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to update todo: {ex.Message}";
+            StateHasChanged();
+        }
+    }
+}

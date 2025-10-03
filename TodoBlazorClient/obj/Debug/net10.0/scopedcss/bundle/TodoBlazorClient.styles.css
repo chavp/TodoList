@@ -1,0 +1,771 @@
+/* /Layout/MainLayout.razor.rz.scp.css */
+/* Trello-like Layout Styles */
+.trello-app[b-wszvvzr53a] {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0079bf 0%, #005a8b 100%);
+    overflow: hidden;
+}
+
+/* Header Styles */
+.trello-header[b-wszvvzr53a] {
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 8px;
+    backdrop-filter: blur(10px);
+}
+
+.header-content[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: none;
+    width: 100%;
+}
+
+.header-left[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-center[b-wszvvzr53a] {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+}
+
+.header-right[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-btn[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 3px;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-btn:hover[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.logo-link[b-wszvvzr53a] {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo-link:hover[b-wszvvzr53a] {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.search-container[b-wszvvzr53a] {
+    position: relative;
+    width: 100%;
+}
+
+.search-input[b-wszvvzr53a] {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: none;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input:focus[b-wszvvzr53a] {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.search-input[b-wszvvzr53a]::placeholder {
+    color: #8c8c8c;
+}
+
+.search-icon[b-wszvvzr53a] {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8c8c8c;
+    font-size: 14px;
+}
+
+.user-avatar[b-wszvvzr53a] {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-avatar:hover[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Board Navigation */
+.board-nav[b-wszvvzr53a] {
+    background: rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+}
+
+.board-nav-content[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.board-info[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.board-title[b-wszvvzr53a] {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.star-btn[b-wszvvzr53a] {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.star-btn:hover[b-wszvvzr53a] {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.board-nav-items[b-wszvvzr53a] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.board-nav-item[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 3px;
+    color: white;
+    padding: 6px 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.board-nav-item:hover[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.board-nav-item.active[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0079bf;
+}
+
+.board-nav-separator[b-wszvvzr53a] {
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 8px;
+}
+
+.filter-btn[b-wszvvzr53a] {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Main Content */
+.board-content[b-wszvvzr53a] {
+    flex: 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0079bf 0%, #005a8b 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-center[b-wszvvzr53a] {
+        display: none;
+    }
+    
+    .header-content[b-wszvvzr53a] {
+        gap: 8px;
+    }
+    
+    .board-nav-content[b-wszvvzr53a] {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .board-nav-items[b-wszvvzr53a] {
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+    }
+    
+    .board-nav-items[b-wszvvzr53a]::-webkit-scrollbar {
+        height: 4px;
+    }
+    
+    .board-nav-items[b-wszvvzr53a]::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+    }
+    
+    .board-nav-items[b-wszvvzr53a]::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-left .header-boards[b-wszvvzr53a] {
+        display: none;
+    }
+    
+    .board-title[b-wszvvzr53a] {
+        font-size: 16px;
+    }
+    
+    .board-nav-item[b-wszvvzr53a] {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}
+/* /Layout/NavMenu.razor.rz.scp.css */
+.navbar-toggler[b-wnva8oilmo] {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.top-row[b-wnva8oilmo] {
+    min-height: 3.5rem;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.navbar-brand[b-wnva8oilmo] {
+    font-size: 1.1rem;
+}
+
+.bi[b-wnva8oilmo] {
+    display: inline-block;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    top: -1px;
+    background-size: cover;
+}
+
+.bi-house-door-fill-nav-menu[b-wnva8oilmo] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-house-door-fill' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z'/%3E%3C/svg%3E");
+}
+
+.bi-plus-square-fill-nav-menu[b-wnva8oilmo] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-plus-square-fill' viewBox='0 0 16 16'%3E%3Cpath d='M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z'/%3E%3C/svg%3E");
+}
+
+.bi-list-nested-nav-menu[b-wnva8oilmo] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-list-nested' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E");
+}
+
+.nav-item[b-wnva8oilmo] {
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+}
+
+    .nav-item:first-of-type[b-wnva8oilmo] {
+        padding-top: 1rem;
+    }
+
+    .nav-item:last-of-type[b-wnva8oilmo] {
+        padding-bottom: 1rem;
+    }
+
+    .nav-item[b-wnva8oilmo]  a {
+        color: #d7d7d7;
+        border-radius: 4px;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        line-height: 3rem;
+    }
+
+.nav-item[b-wnva8oilmo]  a.active {
+    background-color: rgba(255,255,255,0.37);
+    color: white;
+}
+
+.nav-item[b-wnva8oilmo]  a:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+
+@media (min-width: 641px) {
+    .navbar-toggler[b-wnva8oilmo] {
+        display: none;
+    }
+
+    .collapse[b-wnva8oilmo] {
+        /* Never collapse the sidebar for wide screens */
+        display: block;
+    }
+
+    .nav-scrollable[b-wnva8oilmo] {
+        /* Allow sidebar to scroll for tall menus */
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}
+/* /Pages/Kanban.razor.rz.scp.css */
+/* Trello-like Kanban Board Styles */
+.trello-board-container[b-7tvg3s6hz5] {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.board-actions[b-7tvg3s6hz5] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.board-actions-right[b-7tvg3s6hz5] {
+    display: flex;
+    gap: 8px;
+}
+
+.trello-btn[b-7tvg3s6hz5] {
+    border: none;
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.trello-btn-primary[b-7tvg3s6hz5] {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0079bf;
+}
+
+.trello-btn-primary:hover[b-7tvg3s6hz5] {
+    background: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.trello-btn-secondary[b-7tvg3s6hz5] {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.trello-btn-secondary:hover[b-7tvg3s6hz5] {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.trello-loading[b-7tvg3s6hz5] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+/* Lists Container */
+.trello-lists-container[b-7tvg3s6hz5] {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px;
+}
+
+.trello-lists[b-7tvg3s6hz5] {
+    display: flex;
+    gap: 12px;
+    height: 100%;
+    min-width: min-content;
+}
+
+/* Individual List */
+.trello-list[b-7tvg3s6hz5] {
+    width: 272px;
+    background: #ebecf0;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 180px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.trello-list-wrapper[b-7tvg3s6hz5] {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.trello-list-header[b-7tvg3s6hz5] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+}
+
+.trello-list-header-name[b-7tvg3s6hz5] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.trello-list-header h6[b-7tvg3s6hz5] {
+    font-weight: 600;
+    color: #172b4d;
+    margin: 0;
+    font-size: 14px;
+}
+
+.list-count[b-7tvg3s6hz5] {
+    background: #ddd;
+    color: #5e6c84;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.trello-list-menu-btn[b-7tvg3s6hz5] {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.trello-list-menu-btn:hover[b-7tvg3s6hz5] {
+    background: #ddd;
+    color: #172b4d;
+}
+
+/* List Cards Container */
+.trello-list-cards[b-7tvg3s6hz5] {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 8px;
+}
+
+.trello-list-cards[b-7tvg3s6hz5]::-webkit-scrollbar {
+    width: 8px;
+}
+
+.trello-list-cards[b-7tvg3s6hz5]::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.trello-list-cards[b-7tvg3s6hz5]::-webkit-scrollbar-thumb {
+    background: #c1c7d0;
+    border-radius: 4px;
+}
+
+.trello-list-cards[b-7tvg3s6hz5]::-webkit-scrollbar-thumb:hover {
+    background: #a5adba;
+}
+
+/* Individual Card */
+.trello-card[b-7tvg3s6hz5] {
+    background: white;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-bottom: 0;
+    transition: all 0.2s ease;
+    border: none;
+    position: relative;
+}
+
+.trello-card:hover[b-7tvg3s6hz5] {
+    box-shadow: 0 2px 6px rgba(9, 30, 66, 0.25);
+    transform: translateY(-1px);
+}
+
+.trello-card.dragging[b-7tvg3s6hz5] {
+    transform: rotate(5deg);
+    box-shadow: 0 4px 12px rgba(9, 30, 66, 0.3);
+    z-index: 1000;
+}
+
+/* Card Content */
+.card-content[b-7tvg3s6hz5] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-title[b-7tvg3s6hz5] {
+    font-size: 14px;
+    font-weight: 500;
+    color: #172b4d;
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.card-description[b-7tvg3s6hz5] {
+    font-size: 12px;
+    color: #5e6c84;
+    line-height: 1.3;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-meta[b-7tvg3s6hz5] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.card-labels[b-7tvg3s6hz5] {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.card-label[b-7tvg3s6hz5] {
+    background: #ddd;
+    color: #5e6c84;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.card-label.high[b-7tvg3s6hz5] {
+    background: #ffecec;
+    color: #d93025;
+}
+
+.card-label.medium[b-7tvg3s6hz5] {
+    background: #fff4e6;
+    color: #f57c00;
+}
+
+.card-label.low[b-7tvg3s6hz5] {
+    background: #e8f5e8;
+    color: #137333;
+}
+
+.card-actions[b-7tvg3s6hz5] {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.trello-card:hover .card-actions[b-7tvg3s6hz5] {
+    opacity: 1;
+}
+
+.card-action-btn[b-7tvg3s6hz5] {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.card-action-btn:hover[b-7tvg3s6hz5] {
+    background: #f4f5f7;
+    color: #172b4d;
+}
+
+.card-due-date[b-7tvg3s6hz5] {
+    font-size: 11px;
+    color: #5e6c84;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.card-due-date.overdue[b-7tvg3s6hz5] {
+    color: #d93025;
+    background: #ffecec;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Add Card Button */
+.add-card-btn[b-7tvg3s6hz5] {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.add-card-btn:hover[b-7tvg3s6hz5] {
+    background: #ddd;
+    color: #172b4d;
+}
+
+/* Add List Button */
+.add-list-btn[b-7tvg3s6hz5] {
+    width: 272px;
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 3px;
+    padding: 12px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+}
+
+.add-list-btn:hover[b-7tvg3s6hz5] {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+/* Drag and Drop States */
+.drag-over[b-7tvg3s6hz5] {
+    background: #f4f5f7;
+    box-shadow: inset 0 0 0 2px #0079bf;
+}
+
+.drop-zone[b-7tvg3s6hz5] {
+    min-height: 40px;
+    border: 2px dashed transparent;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.drop-zone.drag-over[b-7tvg3s6hz5] {
+    border-color: #0079bf;
+    background: rgba(0, 121, 191, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .trello-lists-container[b-7tvg3s6hz5] {
+        padding: 8px;
+    }
+    
+    .trello-list[b-7tvg3s6hz5] {
+        width: 250px;
+        max-height: calc(100vh - 200px);
+    }
+    
+    .board-actions[b-7tvg3s6hz5] {
+        padding: 8px 12px;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+    
+    .board-actions-right[b-7tvg3s6hz5] {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .trello-list[b-7tvg3s6hz5] {
+        width: calc(100vw - 32px);
+    }
+    
+    .trello-lists[b-7tvg3s6hz5] {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .add-list-btn[b-7tvg3s6hz5] {
+        width: 100%;
+    }
+}
+
+/* Animation for card movement */
+@keyframes cardSlide-b-7tvg3s6hz5 {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.trello-card[b-7tvg3s6hz5] {
+    animation: cardSlide-b-7tvg3s6hz5 0.2s ease-out;
+}

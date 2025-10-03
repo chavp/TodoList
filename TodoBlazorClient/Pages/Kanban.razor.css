@@ -1,0 +1,415 @@
+/* Trello-like Kanban Board Styles */
+.trello-board-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.board-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.board-actions-right {
+    display: flex;
+    gap: 8px;
+}
+
+.trello-btn {
+    border: none;
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.trello-btn-primary {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0079bf;
+}
+
+.trello-btn-primary:hover {
+    background: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.trello-btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.trello-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.trello-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+/* Lists Container */
+.trello-lists-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px;
+}
+
+.trello-lists {
+    display: flex;
+    gap: 12px;
+    height: 100%;
+    min-width: min-content;
+}
+
+/* Individual List */
+.trello-list {
+    width: 272px;
+    background: #ebecf0;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 180px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.trello-list-wrapper {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.trello-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+}
+
+.trello-list-header-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.trello-list-header h6 {
+    font-weight: 600;
+    color: #172b4d;
+    margin: 0;
+    font-size: 14px;
+}
+
+.list-count {
+    background: #ddd;
+    color: #5e6c84;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.trello-list-menu-btn {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.trello-list-menu-btn:hover {
+    background: #ddd;
+    color: #172b4d;
+}
+
+/* List Cards Container */
+.trello-list-cards {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 8px;
+}
+
+.trello-list-cards::-webkit-scrollbar {
+    width: 8px;
+}
+
+.trello-list-cards::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.trello-list-cards::-webkit-scrollbar-thumb {
+    background: #c1c7d0;
+    border-radius: 4px;
+}
+
+.trello-list-cards::-webkit-scrollbar-thumb:hover {
+    background: #a5adba;
+}
+
+/* Individual Card */
+.trello-card {
+    background: white;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+    cursor: pointer;
+    padding: 8px 12px;
+    margin-bottom: 0;
+    transition: all 0.2s ease;
+    border: none;
+    position: relative;
+}
+
+.trello-card:hover {
+    box-shadow: 0 2px 6px rgba(9, 30, 66, 0.25);
+    transform: translateY(-1px);
+}
+
+.trello-card.dragging {
+    transform: rotate(5deg);
+    box-shadow: 0 4px 12px rgba(9, 30, 66, 0.3);
+    z-index: 1000;
+}
+
+/* Card Content */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #172b4d;
+    line-height: 1.4;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.card-description {
+    font-size: 12px;
+    color: #5e6c84;
+    line-height: 1.3;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.card-labels {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.card-label {
+    background: #ddd;
+    color: #5e6c84;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.card-label.high {
+    background: #ffecec;
+    color: #d93025;
+}
+
+.card-label.medium {
+    background: #fff4e6;
+    color: #f57c00;
+}
+
+.card-label.low {
+    background: #e8f5e8;
+    color: #137333;
+}
+
+.card-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.trello-card:hover .card-actions {
+    opacity: 1;
+}
+
+.card-action-btn {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.card-action-btn:hover {
+    background: #f4f5f7;
+    color: #172b4d;
+}
+
+.card-due-date {
+    font-size: 11px;
+    color: #5e6c84;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.card-due-date.overdue {
+    color: #d93025;
+    background: #ffecec;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Add Card Button */
+.add-card-btn {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.add-card-btn:hover {
+    background: #ddd;
+    color: #172b4d;
+}
+
+/* Add List Button */
+.add-list-btn {
+    width: 272px;
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 3px;
+    padding: 12px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+}
+
+.add-list-btn:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+/* Drag and Drop States */
+.drag-over {
+    background: #f4f5f7;
+    box-shadow: inset 0 0 0 2px #0079bf;
+}
+
+.drop-zone {
+    min-height: 40px;
+    border: 2px dashed transparent;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.drop-zone.drag-over {
+    border-color: #0079bf;
+    background: rgba(0, 121, 191, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .trello-lists-container {
+        padding: 8px;
+    }
+    
+    .trello-list {
+        width: 250px;
+        max-height: calc(100vh - 200px);
+    }
+    
+    .board-actions {
+        padding: 8px 12px;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+    
+    .board-actions-right {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .trello-list {
+        width: calc(100vw - 32px);
+    }
+    
+    .trello-lists {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .add-list-btn {
+        width: 100%;
+    }
+}
+
+/* Animation for card movement */
+@keyframes cardSlide {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.trello-card {
+    animation: cardSlide 0.2s ease-out;
+}

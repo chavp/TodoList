@@ -1,0 +1,288 @@
+@page "/tags"
+@using TodoBlazorClient.Models
+@using TodoBlazorClient.Services
+@inject GraphQLService GraphQLService
+
+<PageTitle>Tags - Todo App</PageTitle>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">
+                <i class="fas fa-tags me-2 text-primary"></i>
+                Tags
+            </h1>
+            <div>
+                <button class="btn btn-outline-secondary me-2" @onclick="LoadTags">
+                    <i class="fas fa-sync-alt me-1"></i>
+                    Refresh
+                </button>
+                <button class="btn btn-primary" @onclick="ShowCreateModal">
+                    <i class="fas fa-plus me-1"></i>
+                    New Tag
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        @if (tags.Any())
+        {
+            @foreach (var tag in tags)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+                    <div class="card h-100 fade-in">
+                        <div class="card-body text-center">
+                            <div class="dropdown position-absolute top-0 end-0 m-2">
+                                <button class="btn btn-action btn-sm" type="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><button class="dropdown-item" @onclick="() => ShowEditModal(tag)">
+                                        <i class="fas fa-edit me-2"></i>Edit
+                                    </button></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><button class="dropdown-item text-danger" @onclick="() => DeleteTag(tag.Id)">
+                                        <i class="fas fa-trash me-2"></i>Delete
+                                    </button></li>
+                                </ul>
+                            </div>
+
+                            <div class="tag-pill mb-3" style="background-color: @tag.Color; font-size: 1.1rem; padding: 0.5rem 1rem;">
+                                #@tag.Name
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    @tag.CreatedAt.ToString("MMM dd")
+                                </small>
+                                <span class="badge bg-secondary">
+                                    @tag.Todos.Count todo@(tag.Todos.Count != 1 ? "s" : "")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-tags fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No tags found</h4>
+                    <p class="text-muted">Create tags to label and organize your todos</p>
+                    <button class="btn btn-primary" @onclick="ShowCreateModal">
+                        <i class="fas fa-plus me-1"></i>
+                        Create Tag
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- Create/Edit Modal -->
+@if (showModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-@(editingTag == null ? "plus" : "edit") me-2"></i>
+                        @(editingTag == null ? "Create New Tag" : "Edit Tag")
+                    </h5>
+                    <button type="button" class="btn-close" @onclick="HideModal"></button>
+                </div>
+                <div class="modal-body">
+                    <EditForm Model="tagForm" OnValidSubmit="SaveTagAsync">
+                        <DataAnnotationsValidator />
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Name *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">#</span>
+                                <InputText class="form-control" @bind-Value="tagForm.Name" placeholder="urgent, important, work..." />
+                            </div>
+                            <ValidationMessage For="() => tagForm.Name" />
+                            <div class="form-text">Tag names should be short and descriptive</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Color</label>
+                            <div class="d-flex align-items-center">
+                                <input type="color" class="form-control form-control-color me-2" 
+                                       style="width: 60px;" @bind="tagForm.Color" />
+                                <InputText class="form-control" @bind-Value="tagForm.Color" placeholder="#6c757d" />
+                            </div>
+                            <div class="form-text">Choose a color to identify this tag</div>
+                        </div>
+
+                        <!-- Preview -->
+                        <div class="mb-3">
+                            <label class="form-label">Preview</label>
+                            <div>
+                                @if (!string.IsNullOrEmpty(tagForm.Name))
+                                {
+                                    <span class="tag-pill" style="background-color: @tagForm.Color">
+                                        #@tagForm.Name
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Enter a name to see preview</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-secondary me-2" @onclick="HideModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+                                @if (isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                }
+                                <i class="fas fa-save me-1"></i>
+                                Save Tag
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = string.Empty"></button>
+    </div>
+}
+
+@code {
+    private List<Tag> tags = new();
+    private bool isLoading = true;
+    private bool showModal = false;
+    private bool isSubmitting = false;
+    private string errorMessage = string.Empty;
+    private Tag? editingTag = null;
+    private TagFormModel tagForm = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTags();
+    }
+
+    private async Task LoadTags()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = string.Empty;
+            StateHasChanged();
+
+            tags = await GraphQLService.GetTagsAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to load tags: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ShowCreateModal()
+    {
+        editingTag = null;
+        tagForm = new TagFormModel();
+        showModal = true;
+    }
+
+    private void ShowEditModal(Tag tag)
+    {
+        editingTag = tag;
+        tagForm = new TagFormModel
+        {
+            Name = tag.Name,
+            Color = tag.Color
+        };
+        showModal = true;
+    }
+
+    private void HideModal()
+    {
+        showModal = false;
+        editingTag = null;
+        tagForm = new TagFormModel();
+    }
+
+    private async Task SaveTagAsync()
+    {
+        try
+        {
+            isSubmitting = true;
+            StateHasChanged();
+
+            var createInput = new CreateTagInput
+            {
+                Name = tagForm.Name.ToLower().Replace(" ", "-"), // Normalize tag name
+                Color = tagForm.Color
+            };
+
+            await GraphQLService.CreateTagAsync(createInput);
+
+            HideModal();
+            await LoadTags();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to save tag: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task DeleteTag(int tagId)
+    {
+        try
+        {
+            // In a real app, you'd want to check if the tag is used first
+            await Task.Delay(100); // Placeholder for confirmation dialog
+            errorMessage = "Tag deletion not implemented in this demo.";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to delete tag: {ex.Message}";
+        }
+    }
+
+    public class TagFormModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50, ErrorMessage = "Name cannot exceed 50 characters")]
+        public string Name { get; set; } = string.Empty;
+
+        public string Color { get; set; } = "#6c757d";
+    }
+}

@@ -1,0 +1,95 @@
+﻿@inherits LayoutComponentBase
+
+<div class="trello-app">
+    <!-- Header Navigation -->
+    <header class="trello-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="header-boards">
+                    <button class="header-btn">
+                        <i class="fas fa-th me-1"></i>
+                        Boards
+                    </button>
+                </div>
+                <div class="header-logo">
+                    <a href="/" class="logo-link">
+                        <i class="fab fa-trello me-2"></i>
+                        TodoFlow
+                    </a>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search tasks, boards, and more..." class="search-input">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Board Navigation -->
+    <nav class="board-nav">
+        <div class="board-nav-content">
+            <div class="board-info">
+                <h1 class="board-title">Todo Management Board</h1>
+                <button class="star-btn">
+                    <i class="far fa-star"></i>
+                </button>
+            </div>
+            
+            <div class="board-nav-items">
+                <NavLink class="board-nav-item" href="/" Match="NavLinkMatch.All">
+                    <i class="fas fa-tachometer-alt me-1"></i>
+                    Dashboard
+                </NavLink>
+                <NavLink class="board-nav-item" href="/kanban">
+                    <i class="fas fa-columns me-1"></i>
+                    Board
+                </NavLink>
+                <NavLink class="board-nav-item" href="/todos">
+                    <i class="fas fa-list me-1"></i>
+                    List View
+                </NavLink>
+                <NavLink class="board-nav-item" href="/categories">
+                    <i class="fas fa-folder me-1"></i>
+                    Categories
+                </NavLink>
+                <NavLink class="board-nav-item" href="/tags">
+                    <i class="fas fa-tags me-1"></i>
+                    Tags
+                </NavLink>
+                
+                <div class="board-nav-separator"></div>
+                
+                <button class="board-nav-item filter-btn">
+                    <i class="fas fa-filter me-1"></i>
+                    Filter
+                </button>
+                <button class="board-nav-item">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="board-content">
+        @Body
+    </main>
+</div>

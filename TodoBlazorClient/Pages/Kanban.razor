@@ -1,0 +1,531 @@
+@page "/kanban"
+@using TodoBlazorClient.Models
+@using TodoBlazorClient.Services
+@inject GraphQLService GraphQLService
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Kanban Board - Todo App</PageTitle>
+
+<div class="trello-board-container">
+    <div class="board-actions">
+        <div class="board-actions-left">
+            <!-- Board actions are now in the nav -->
+        </div>
+        <div class="board-actions-right">
+            <button class="trello-btn trello-btn-secondary me-2" @onclick="LoadTodos">
+                <i class="fas fa-sync-alt me-1"></i>
+                Refresh
+            </button>
+            <button class="trello-btn trello-btn-primary" @onclick="ShowCreateModal">
+                <i class="fas fa-plus me-1"></i>
+                Add a card
+            </button>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="trello-loading">
+            <div class="spinner-border text-white" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="trello-lists-container">
+            <div class="trello-lists">
+                <!-- Todo Column -->
+                <div class="trello-list">
+                    <div class="trello-list-wrapper">
+                        <div class="trello-list-header">
+                            <div class="trello-list-header-name">
+                                <h6 class="mb-0">📋 To Do</h6>
+                                <span class="list-count">@todoItems.Count</span>
+                            </div>
+                            <button class="trello-list-menu-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="trello-list-cards" id="todo-column" data-status="1">
+                            @foreach (var todo in todoItems)
+                            {
+                                <div class="trello-card" data-id="@todo.Id">
+                                    @RenderTodoCard(todo)
+                                </div>
+                            }
+                            <div class="add-card-btn" @onclick="() => ShowCreateModalForStatus(TodoStatus.Todo)">
+                                <i class="fas fa-plus me-1"></i>
+                                Add a card
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="trello-list">
+                    <div class="trello-list-wrapper">
+                        <div class="trello-list-header">
+                            <div class="trello-list-header-name">
+                                <h6 class="mb-0">🔄 In Progress</h6>
+                                <span class="list-count">@inProgressItems.Count</span>
+                            </div>
+                            <button class="trello-list-menu-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="trello-list-cards" id="inprogress-column" data-status="2">
+                            @foreach (var todo in inProgressItems)
+                            {
+                                <div class="trello-card" data-id="@todo.Id">
+                                    @RenderTodoCard(todo)
+                                </div>
+                            }
+                            <div class="add-card-btn" @onclick="() => ShowCreateModalForStatus(TodoStatus.InProgress)">
+                                <i class="fas fa-plus me-1"></i>
+                                Add a card
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Review Column -->
+                <div class="trello-list">
+                    <div class="trello-list-wrapper">
+                        <div class="trello-list-header">
+                            <div class="trello-list-header-name">
+                                <h6 class="mb-0">👁️ In Review</h6>
+                                <span class="list-count">@inReviewItems.Count</span>
+                            </div>
+                            <button class="trello-list-menu-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="trello-list-cards" id="inreview-column" data-status="3">
+                            @foreach (var todo in inReviewItems)
+                            {
+                                <div class="trello-card" data-id="@todo.Id">
+                                    @RenderTodoCard(todo)
+                                </div>
+                            }
+                            <div class="add-card-btn" @onclick="() => ShowCreateModalForStatus(TodoStatus.InReview)">
+                                <i class="fas fa-plus me-1"></i>
+                                Add a card
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Done Column -->
+                <div class="trello-list">
+                    <div class="trello-list-wrapper">
+                        <div class="trello-list-header">
+                            <div class="trello-list-header-name">
+                                <h6 class="mb-0">✅ Done</h6>
+                                <span class="list-count">@doneItems.Count</span>
+                            </div>
+                            <button class="trello-list-menu-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        <div class="trello-list-cards" id="done-column" data-status="4">
+                            @foreach (var todo in doneItems)
+                            {
+                                <div class="trello-card" data-id="@todo.Id">
+                                    @RenderTodoCard(todo)
+                                </div>
+                            }
+                            <div class="add-card-btn" @onclick="() => ShowCreateModalForStatus(TodoStatus.Done)">
+                                <i class="fas fa-plus me-1"></i>
+                                Add a card
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add List Button -->
+                <div class="add-list-btn">
+                    <i class="fas fa-plus me-2"></i>
+                    Add another list
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Create Todo Modal -->
+@if (showCreateModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus me-2"></i>
+                        Create New Todo
+                    </h5>
+                    <button type="button" class="btn-close" @onclick="HideCreateModal"></button>
+                </div>
+                <div class="modal-body">
+                    <EditForm Model="newTodo" OnValidSubmit="CreateTodoAsync">
+                        <DataAnnotationsValidator />
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Title *</label>
+                            <InputText class="form-control" @bind-Value="newTodo.Title" placeholder="Enter todo title" />
+                            <ValidationMessage For="() => newTodo.Title" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <InputTextArea class="form-control" @bind-Value="newTodo.Description" rows="3" 
+                                         placeholder="Enter todo description (optional)" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Priority</label>
+                                <InputSelect class="form-select" @bind-Value="newTodo.Priority">
+                                    <option value="@Priority.Low">Low</option>
+                                    <option value="@Priority.Medium">Medium</option>
+                                    <option value="@Priority.High">High</option>
+                                    <option value="@Priority.Critical">Critical</option>
+                                </InputSelect>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Initial Status</label>
+                                <InputSelect class="form-select" @bind-Value="newTodo.Status">
+                                    <option value="@TodoStatus.Todo">To Do</option>
+                                    <option value="@TodoStatus.InProgress">In Progress</option>
+                                    <option value="@TodoStatus.InReview">In Review</option>
+                                    <option value="@TodoStatus.Done">Done</option>
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-secondary me-2" @onclick="HideCreateModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+                                @if (isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                }
+                                <i class="fas fa-save me-1"></i>
+                                Create Todo
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = string.Empty"></button>
+    </div>
+}
+
+@code {
+    private List<Todo> todos = new();
+    private List<Todo> todoItems => todos.Where(t => t.Status == TodoStatus.Todo).ToList();
+    private List<Todo> inProgressItems => todos.Where(t => t.Status == TodoStatus.InProgress).ToList();
+    private List<Todo> inReviewItems => todos.Where(t => t.Status == TodoStatus.InReview).ToList();
+    private List<Todo> doneItems => todos.Where(t => t.Status == TodoStatus.Done).ToList();
+
+    private bool isLoading = true;
+    private bool showCreateModal = false;
+    private bool isSubmitting = false;
+    private string errorMessage = string.Empty;
+    private CreateTodoInput newTodo = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTodos();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Wait a bit for the DOM to be fully ready and SortableJS to load
+            await Task.Delay(500);
+            await InitializeDragAndDrop();
+        }
+        else if (!isLoading)
+        {
+            // Reinitialize drag and drop after data reloads
+            await Task.Delay(100);
+            await InitializeDragAndDrop();
+        }
+    }
+
+    private async Task LoadTodos()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = string.Empty;
+            StateHasChanged();
+
+            todos = await GraphQLService.GetTodosAsync();
+
+
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to load todos: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task InitializeDragAndDrop()
+    {
+        try
+        {
+            // Cleanup any existing sortable instances
+            await JSRuntime.InvokeVoidAsync("cleanupKanbanDragDrop");
+            
+            // Initialize new drag and drop
+            await JSRuntime.InvokeVoidAsync("initializeKanbanDragDrop", DotNetObjectReference.Create(this));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error initializing drag and drop: {ex.Message}");
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnTodoMoved(int todoId, string newStatusValue)
+    {
+        try
+        {
+            // Convert numeric status value to TodoStatus enum
+            if (int.TryParse(newStatusValue, out var statusInt))
+            {
+                var status = (TodoStatus)Enum.Parse<TodoStatus>(newStatusValue);
+                Console.WriteLine($"Moving todo {todoId} to status {status}");
+                
+                var result = await GraphQLService.UpdateTodoStatusAsync(todoId, status);
+                if (result != null)
+                {
+                    await LoadTodos(); // Refresh the board
+                    Console.WriteLine($"Successfully moved todo {todoId} to {status}");
+                }
+                else
+                {
+                    errorMessage = "Failed to update todo status";
+                    StateHasChanged();
+                }
+            }
+            else
+            {
+                errorMessage = $"Invalid status value: {newStatusValue}";
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to update todo status: {ex.Message}";
+            StateHasChanged();
+            Console.WriteLine($"Error moving todo: {ex.Message}");
+        }
+    }
+
+    private void ShowCreateModal()
+    {
+        newTodo = new CreateTodoInput();
+        showCreateModal = true;
+    }
+
+    private void ShowCreateModalForStatus(TodoStatus status)
+    {
+        newTodo = new CreateTodoInput { Status = status };
+        showCreateModal = true;
+    }
+
+    private void HideCreateModal()
+    {
+        showCreateModal = false;
+        newTodo = new CreateTodoInput();
+    }
+
+    private async Task CreateTodoAsync()
+    {
+        try
+        {
+            isSubmitting = true;
+            StateHasChanged();
+
+            await GraphQLService.CreateTodoAsync(newTodo);
+            HideCreateModal();
+            await LoadTodos();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to create todo: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private RenderFragment RenderTodoCard(Todo todo) => @<div class="card-content">
+        <h6 class="card-title">@todo.Title</h6>
+        
+        @if (!string.IsNullOrEmpty(todo.Description))
+        {
+            <p class="card-description">@todo.Description</p>
+        }
+
+        <div class="card-meta">
+            <div class="card-labels">
+                <span class="card-label @(todo.Priority.ToString().ToLower())">
+                    @todo.Priority
+                </span>
+                
+                @if (todo.Category != null)
+                {
+                    <span class="card-label" style="background-color: @todo.Category.Color; color: white;">
+                        @todo.Category.Name
+                    </span>
+                }
+            </div>
+            
+            <div class="card-actions">
+                <button class="card-action-btn" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="card-action-btn" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        @if (todo.Tags.Any())
+        {
+            <div class="card-labels mt-2">
+                @foreach (var tag in todo.Tags.Take(3))
+                {
+                    <span class="card-label" style="background-color: @tag.Color; color: white;">
+                        #@tag.Name
+                    </span>
+                }
+                @if (todo.Tags.Count > 3)
+                {
+                    <span class="card-label">+@(todo.Tags.Count - 3)</span>
+                }
+            </div>
+        }
+
+        <div class="card-due-date">
+            <i class="fas fa-calendar me-1"></i>
+            @todo.CreatedAt.ToString("MMM dd, yyyy")
+        </div>
+    </div>;
+
+    public class CreateTodoFormModel
+    {
+        [Required(ErrorMessage = "Title is required")]
+        [StringLength(500, ErrorMessage = "Title cannot exceed 500 characters")]
+        public string Title { get; set; } = string.Empty;
+
+        [StringLength(2000, ErrorMessage = "Description cannot exceed 2000 characters")]
+        public string? Description { get; set; }
+
+        public Priority Priority { get; set; } = Priority.Medium;
+        public TodoStatus Status { get; set; } = TodoStatus.Todo;
+    }
+}
+
+
+
+<script>
+    window.initializeKanbanDragDrop = (dotnetHelper) => {
+        console.log('Initializing Trello-like Kanban drag and drop...');
+        
+        // Wait for SortableJS to load
+        if (typeof Sortable === 'undefined') {
+            console.error('SortableJS not loaded');
+            return;
+        }
+
+        const columns = ['todo-column', 'inprogress-column', 'inreview-column', 'done-column'];
+        
+        columns.forEach(columnId => {
+            const column = document.getElementById(columnId);
+            if (column) {
+                console.log(`Setting up drag and drop for column: ${columnId}`);
+                
+                new Sortable(column, {
+                    group: 'trello-cards',
+                    animation: 200,
+                    ghostClass: 'sortable-ghost',
+                    dragClass: 'dragging',
+                    chosenClass: 'sortable-chosen',
+                    fallbackOnBody: true,
+                    swapThreshold: 0.65,
+                    handle: '.trello-card',
+                    onStart: function (evt) {
+                        console.log('Drag started', evt);
+                        evt.item.classList.add('dragging');
+                    },
+                    onEnd: function (evt) {
+                        console.log('Drag ended', evt);
+                        evt.item.classList.remove('dragging');
+                        
+                        const todoId = parseInt(evt.item.getAttribute('data-id'));
+                        const newStatusValue = evt.to.getAttribute('data-status');
+                        
+                        console.log(`Todo ID: ${todoId}, New Status: ${newStatusValue}`);
+                        
+                        if (todoId && newStatusValue) {
+                            // Only call the API if the item actually moved to a different column
+                            const oldStatusValue = evt.from.getAttribute('data-status');
+                            if (oldStatusValue !== newStatusValue) {
+                                console.log(`Moving todo ${todoId} from status ${oldStatusValue} to ${newStatusValue}`);
+                                dotnetHelper.invokeMethodAsync('OnTodoMoved', todoId, newStatusValue)
+                                    .then(() => {
+                                        console.log('Todo moved successfully');
+                                    })
+                                    .catch(error => {
+                                        console.error('Error moving todo:', error);
+                                    });
+                            } else {
+                                console.log('Todo dropped in same column, no status change needed');
+                            }
+                        } else {
+                            console.error('Missing todo ID or status value');
+                        }
+                    }
+                });
+            } else {
+                console.error(`Column not found: ${columnId}`);
+            }
+        });
+        
+        console.log('Trello-like Kanban drag and drop initialized successfully');
+    };
+
+    // Cleanup function
+    window.cleanupKanbanDragDrop = () => {
+        const columns = ['todo-column', 'inprogress-column', 'inreview-column', 'done-column'];
+        columns.forEach(columnId => {
+            const column = document.getElementById(columnId);
+            if (column && column.sortable) {
+                column.sortable.destroy();
+            }
+        });
+    };
+</script>

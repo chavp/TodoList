@@ -1,0 +1,6 @@
+@TodoGraphQLApi_HostAddress = http://localhost:5056
+
+GET {{TodoGraphQLApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

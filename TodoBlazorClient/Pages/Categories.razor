@@ -1,0 +1,287 @@
+@page "/categories"
+@using TodoBlazorClient.Models
+@using TodoBlazorClient.Services
+@inject GraphQLService GraphQLService
+
+<PageTitle>Categories - Todo App</PageTitle>
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">
+                <i class="fas fa-folder me-2 text-primary"></i>
+                Categories
+            </h1>
+            <div>
+                <button class="btn btn-outline-secondary me-2" @onclick="LoadCategories">
+                    <i class="fas fa-sync-alt me-1"></i>
+                    Refresh
+                </button>
+                <button class="btn btn-primary" @onclick="ShowCreateModal">
+                    <i class="fas fa-plus me-1"></i>
+                    New Category
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        @if (categories.Any())
+        {
+            @foreach (var category in categories)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 fade-in">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle me-3" 
+                                         style="width: 12px; height: 12px; background-color: @category.Color;"></div>
+                                    <h5 class="card-title mb-0">@category.Name</h5>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn btn-action" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><button class="dropdown-item" @onclick="() => ShowEditModal(category)">
+                                            <i class="fas fa-edit me-2"></i>Edit
+                                        </button></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><button class="dropdown-item text-danger" @onclick="() => DeleteCategory(category.Id)">
+                                            <i class="fas fa-trash me-2"></i>Delete
+                                        </button></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(category.Description))
+                            {
+                                <p class="card-text text-muted mb-3">@category.Description</p>
+                            }
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Created @category.CreatedAt.ToString("MMM dd, yyyy")
+                                </small>
+                                <span class="badge bg-secondary">
+                                    @category.Todos.Count todo@(category.Todos.Count != 1 ? "s" : "")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No categories found</h4>
+                    <p class="text-muted">Create categories to organize your todos</p>
+                    <button class="btn btn-primary" @onclick="ShowCreateModal">
+                        <i class="fas fa-plus me-1"></i>
+                        Create Category
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- Create/Edit Modal -->
+@if (showModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-@(editingCategory == null ? "plus" : "edit") me-2"></i>
+                        @(editingCategory == null ? "Create New Category" : "Edit Category")
+                    </h5>
+                    <button type="button" class="btn-close" @onclick="HideModal"></button>
+                </div>
+                <div class="modal-body">
+                    <EditForm Model="categoryForm" OnValidSubmit="SaveCategoryAsync">
+                        <DataAnnotationsValidator />
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Name *</label>
+                            <InputText class="form-control" @bind-Value="categoryForm.Name" placeholder="Enter category name" />
+                            <ValidationMessage For="() => categoryForm.Name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <InputTextArea class="form-control" @bind-Value="categoryForm.Description" rows="3" 
+                                         placeholder="Enter category description (optional)" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Color</label>
+                            <div class="d-flex align-items-center">
+                                <input type="color" class="form-control form-control-color me-2" 
+                                       style="width: 60px;" @bind="categoryForm.Color" />
+                                <InputText class="form-control" @bind-Value="categoryForm.Color" placeholder="#007bff" />
+                            </div>
+                            <div class="form-text">Choose a color to identify this category</div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-secondary me-2" @onclick="HideModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+                                @if (isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                }
+                                <i class="fas fa-save me-1"></i>
+                                Save Category
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @errorMessage
+        <button type="button" class="btn-close" @onclick="() => errorMessage = string.Empty"></button>
+    </div>
+}
+
+@code {
+    private List<Category> categories = new();
+    private bool isLoading = true;
+    private bool showModal = false;
+    private bool isSubmitting = false;
+    private string errorMessage = string.Empty;
+    private Category? editingCategory = null;
+    private CategoryFormModel categoryForm = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCategories();
+    }
+
+    private async Task LoadCategories()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = string.Empty;
+            StateHasChanged();
+
+            categories = await GraphQLService.GetCategoriesAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to load categories: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ShowCreateModal()
+    {
+        editingCategory = null;
+        categoryForm = new CategoryFormModel();
+        showModal = true;
+    }
+
+    private void ShowEditModal(Category category)
+    {
+        editingCategory = category;
+        categoryForm = new CategoryFormModel
+        {
+            Name = category.Name,
+            Description = category.Description,
+            Color = category.Color
+        };
+        showModal = true;
+    }
+
+    private void HideModal()
+    {
+        showModal = false;
+        editingCategory = null;
+        categoryForm = new CategoryFormModel();
+    }
+
+    private async Task SaveCategoryAsync()
+    {
+        try
+        {
+            isSubmitting = true;
+            StateHasChanged();
+
+            var createInput = new CreateCategoryInput
+            {
+                Name = categoryForm.Name,
+                Description = categoryForm.Description,
+                Color = categoryForm.Color
+            };
+
+            await GraphQLService.CreateCategoryAsync(createInput);
+
+            HideModal();
+            await LoadCategories();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to save category: {ex.Message}";
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task DeleteCategory(int categoryId)
+    {
+        try
+        {
+            // In a real app, you'd want to check if the category has todos first
+            await Task.Delay(100); // Placeholder for confirmation dialog
+            errorMessage = "Category deletion not implemented in this demo.";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to delete category: {ex.Message}";
+        }
+    }
+
+    public class CategoryFormModel
+    {
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(100, ErrorMessage = "Name cannot exceed 100 characters")]
+        public string Name { get; set; } = string.Empty;
+
+        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
+        public string? Description { get; set; }
+
+        public string Color { get; set; } = "#007bff";
+    }
+}
