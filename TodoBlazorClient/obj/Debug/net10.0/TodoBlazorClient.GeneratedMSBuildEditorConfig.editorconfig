@@ -17,61 +17,61 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = TodoBlazorClient
 build_property.RootNamespace = TodoBlazorClient
-build_property.ProjectDir = C:\data\example_graphapi\TodoBlazorClient\
+build_property.ProjectDir = D:\github\TodoList\TodoBlazorClient\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\data\example_graphapi\TodoBlazorClient
+build_property.MSBuildProjectDirectory = D:\github\TodoList\TodoBlazorClient
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/data/example_graphapi/TodoBlazorClient/App.razor]
+[D:/github/TodoList/TodoBlazorClient/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Categories.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Categories.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2F0ZWdvcmllcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Counter.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Home.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/NotFound.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/NotFound.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTm90Rm91bmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Tags.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Tags.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFncy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Todos.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Todos.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVG9kb3MucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Weather.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2VhdGhlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/_Imports.razor]
+[D:/github/TodoList/TodoBlazorClient/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/data/example_graphapi/TodoBlazorClient/Layout/MainLayout.razor]
+[D:/github/TodoList/TodoBlazorClient/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-wszvvzr53a
 
-[C:/data/example_graphapi/TodoBlazorClient/Layout/NavMenu.razor]
+[D:/github/TodoList/TodoBlazorClient/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-wnva8oilmo
 
-[C:/data/example_graphapi/TodoBlazorClient/Pages/Kanban.razor]
+[D:/github/TodoList/TodoBlazorClient/Pages/Kanban.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2FuYmFuLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-7tvg3s6hz5

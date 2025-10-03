@@ -3308,23 +3308,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Parinya.c\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\mypar\\.nuget\\packages\\": {},
+    "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\data\\example_graphapi\\TodoBlazorClient\\TodoBlazorClient.csproj",
+      "projectUniqueName": "D:\\github\\TodoList\\TodoBlazorClient\\TodoBlazorClient.csproj",
       "projectName": "TodoBlazorClient",
-      "projectPath": "C:\\data\\example_graphapi\\TodoBlazorClient\\TodoBlazorClient.csproj",
-      "packagesPath": "C:\\Users\\Parinya.c\\.nuget\\packages\\",
-      "outputPath": "C:\\data\\example_graphapi\\TodoBlazorClient\\obj\\",
+      "projectPath": "D:\\github\\TodoList\\TodoBlazorClient\\TodoBlazorClient.csproj",
+      "packagesPath": "C:\\Users\\mypar\\.nuget\\packages\\",
+      "outputPath": "D:\\github\\TodoList\\TodoBlazorClient\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Parinya.c\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\mypar\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

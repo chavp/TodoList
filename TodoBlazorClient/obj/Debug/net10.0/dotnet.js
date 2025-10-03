@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "TodoBlazorClient",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-ElJOOVhVyUIwr47+8Sr9mGYTpK5tKrGQ1eTRZWfdQpw=",
+    "hash": "sha256-AIcKmrXzxwfGSs07Hnui+H9oibvhJkV6m51Ych9IjLM=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.ki06310okv.js"
@@ -1109,15 +1109,15 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "TodoBlazorClient.wasm",
-        "name": "TodoBlazorClient.cutxfkfj3v.wasm",
-        "integrity": "sha256-rPsyrNLtiLj+RdvP1UP/iRO6TtwCYWIPlhBmZ8kmSl0="
+        "name": "TodoBlazorClient.pac7ns68jg.wasm",
+        "integrity": "sha256-//4D8K72EPyEamqFbFk3yQp6uCILpi4nW+/UW1sxEu8="
       }
     ],
     "pdb": [
       {
         "virtualPath": "TodoBlazorClient.pdb",
-        "name": "TodoBlazorClient.y880omfkkz.pdb",
-        "integrity": "sha256-PrYfzk8U5Ou4GSHk1z2RKZW4F5hng2ws7flmdcrp8Oc="
+        "name": "TodoBlazorClient.qujlfd2bov.pdb",
+        "integrity": "sha256-PgVncaDOtsy8Zalxex60O860tVU6Nj/05aLHE/O5Fkc="
       }
     ],
     "libraryInitializers": [

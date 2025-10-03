@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TodoBlazorClient")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+188f9583bde80ae3e98c523518461856ab1e71c7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+757de5c08d975f18ed3a3a3fc74cec7706b33444")]
 [assembly: System.Reflection.AssemblyProductAttribute("TodoBlazorClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TodoBlazorClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

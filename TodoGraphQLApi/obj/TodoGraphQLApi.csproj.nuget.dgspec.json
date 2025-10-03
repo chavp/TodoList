@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\data\\example_graphapi\\TodoGraphQLApi\\TodoGraphQLApi.csproj": {}
+    "D:\\github\\TodoList\\TodoGraphQLApi\\TodoGraphQLApi.csproj": {}
   },
   "projects": {
-    "C:\\data\\example_graphapi\\TodoGraphQLApi\\TodoGraphQLApi.csproj": {
+    "D:\\github\\TodoList\\TodoGraphQLApi\\TodoGraphQLApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\data\\example_graphapi\\TodoGraphQLApi\\TodoGraphQLApi.csproj",
+        "projectUniqueName": "D:\\github\\TodoList\\TodoGraphQLApi\\TodoGraphQLApi.csproj",
         "projectName": "TodoGraphQLApi",
-        "projectPath": "C:\\data\\example_graphapi\\TodoGraphQLApi\\TodoGraphQLApi.csproj",
-        "packagesPath": "C:\\Users\\Parinya.c\\.nuget\\packages\\",
-        "outputPath": "C:\\data\\example_graphapi\\TodoGraphQLApi\\obj\\",
+        "projectPath": "D:\\github\\TodoList\\TodoGraphQLApi\\TodoGraphQLApi.csproj",
+        "packagesPath": "C:\\Users\\mypar\\.nuget\\packages\\",
+        "outputPath": "D:\\github\\TodoList\\TodoGraphQLApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Parinya.c\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\mypar\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
